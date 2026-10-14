@@ -158,19 +158,16 @@ export const Footer: React.FC<FooterProps> = ({
                   <span>Careers</span>
                 </button>
               </li>
-              {/* Commented out Approval and Certifications per client request */}
-              {/*
               <li>
                 <button 
-                  id="footer-link-approvals"
-                  onClick={() => handleNav('approvals')} 
+                  id="footer-link-team"
+                  onClick={() => handleNav('team')} 
                   className="hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer text-slate-300"
                 >
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#FFE500] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  <span>Approvals & Certifications</span>
+                  <span>Our Team</span>
                 </button>
               </li>
-              */}
               <li>
                 <button 
                   id="footer-link-contact"

@@ -32,11 +32,12 @@ import { ServiceCardSkeleton } from '../components/ServiceCardSkeleton';
 import { CategoryCardSkeleton } from '../components/CategoryCardSkeleton';
 import { ClientsMarquee } from '../components/ClientsMarquee';
 import { TestimonialsSlider } from '../components/TestimonialsSlider';
+import { TeamSection } from '../components/TeamSection';
 import { useCms } from '../context/CmsContext';
 import { Product, Project } from '../types';
 import { Logo } from '../components/Logo';
 import { resolveImageUrl } from '../services/cmsApi';
-import introShowcaseImage from '../assets/images/regenerated_image_1787815891981.png';
+import heroSecurityBanner from '../assets/images/hero_security_object_banner_1791957353088.jpg';
 
 interface HomeViewProps {
   onSelectTab: (tab: string, subCategory?: string) => void;
@@ -61,6 +62,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     categories: cmsCategories,
     clients, 
     testimonials,
+    teamMembers,
     settings,
     loading
   } = useCms();
@@ -71,11 +73,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const featuredProducts = cmsProducts.filter(p => p.featured).length > 0 
     ? cmsProducts.filter(p => p.featured).slice(0, 4) 
     : cmsProducts.slice(0, 4);
-
-  const [heroProductIndex, setHeroProductIndex] = useState(0);
-  const heroSpotlightProduct = cmsProducts.length > 0 
-    ? cmsProducts[heroProductIndex % cmsProducts.length] 
-    : null;
 
   // Dynamic categories mapped directly from CMS database categories
   const dynamicCoreCategories = useMemo(() => {
@@ -229,147 +226,72 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="space-y-16 sm:space-y-24 pb-16">
       
-      {/* 1. HERO SECTION (Equal Prominence for the 3 Pillars) */}
-      <section className="relative overflow-hidden bg-white border-b border-slate-200">
-        {/* Subtle Background Architectural Overlay */}
+      {/* 1. HERO BANNER SECTION (Full Screen with Right Security Object & Left-Aligned Content) */}
+      <section className="relative overflow-hidden bg-slate-950 border-b border-slate-800 min-h-[calc(100vh-80px)] sm:min-h-[calc(100vh-90px)] lg:min-h-[calc(100vh-96px)] flex items-center">
+        {/* Full-bleed Background Banner with Object on Right */}
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85" 
-            alt="Dubai Infrastructure and Urban Space"
-            className="w-full h-full object-cover object-center transform scale-105 opacity-15"
+            src={heroSecurityBanner} 
+            alt="Megalux Automatic Security Bollard and Access Control Barrier Systems"
+            className="w-full h-full object-cover object-[75%_center] sm:object-right lg:object-[82%_center] brightness-95 select-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/60" />
-          <div className="absolute inset-0 light-beam opacity-40 pointer-events-none" />
-          <div className="absolute inset-0 architectural-grid opacity-30 pointer-events-none" />
+          {/* Precise Linear Gradient: Deep readability on left, completely visible security hardware object on right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 via-40% to-transparent sm:via-slate-950/65 sm:via-45% sm:to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent pointer-events-none" />
         </div>
 
-        {/* Hero Content Container - Clean, Compact Spacing */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 lg:pt-8 pb-7 sm:pb-9 lg:pb-10 text-center sm:text-left">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        {/* Hero Content Container - Clean & Left-Aligned */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full text-left">
+          <div className="max-w-2xl lg:max-w-3xl space-y-6 sm:space-y-7">
             
-            {/* Left Col - Headline & Core Value */}
-            <div className="lg:col-span-8 space-y-6">
-              {/* Trust Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-md">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFE500] animate-pulse" />
-                <span>Dubai, UAE • Certified Middle East Engineering Partner</span>
-              </div>
-
-              {/* Headline with 3 equal disciplines */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight font-display leading-[1.1]">
-                Outdoor Furniture, Security Systems & Lighting for <span className="bg-[#FFE500] text-black px-2 py-0.5 rounded-md inline-block">Modern Spaces</span>
-              </h1>
-
-              {/* Supporting Text */}
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium max-w-3xl">
-                Megalux International delivers consultant-grade solutions across three equally prioritized engineering disciplines: <strong className="text-black">Outdoor Furniture / Street Furniture</strong>, <strong className="text-black">High-Security Perimeter Defense</strong>, and <strong className="text-black">Architectural Lighting</strong> for residential masterdevelopments, commercial towers, hospitality resorts, and municipal infrastructure across Dubai, UAE, and the GCC.
-              </p>
-
-              {/* CTAs */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center sm:justify-start gap-3 sm:gap-4 w-full sm:w-auto">
-                <button
-                  id="hero-explore-solutions-btn"
-                  onClick={() => onSelectTab('projects')}
-                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#FFE500] hover:bg-[#F5DC00] text-slate-950 font-extrabold text-sm tracking-tight transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 cursor-pointer border border-black/10 text-center"
-                >
-                  <span>Explore all projects</span>
-                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                </button>
-
-                <button
-                  id="hero-discuss-project-btn"
-                  onClick={() => onRequestConsultation()}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
-                >
-                  <span>Request Engineering Consultation</span>
-                  <ChevronRight className="w-4 h-4 text-[#FFE500]" />
-                </button>
-              </div>
-
-              {/* Trust Badges */}
-              <div className="pt-4 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-800">
-                <span className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-[#FFE500] fill-black" /> Dubai DET Licenced (788165)
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> ASTM M50 & PAS 68 Crash Certified
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> ISO 9001 / 14001 / 45001
-                </span>
-              </div>
+            {/* Trust Pill / Location */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-white text-xs font-semibold shadow-md">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FFE500] animate-pulse" />
+              <span>Dubai, UAE • Certified Security & Architectural Systems</span>
             </div>
 
-            {/* Right Col - Hero Featured Product Spotlight Card */}
-            <div className="lg:col-span-4 hidden lg:block">
-              <div className="rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 relative overflow-hidden space-y-4">
-                {/* Header with Spotlight Indicator & Count */}
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFE500] animate-pulse" />
-                    <span className="text-[11px] font-mono font-black uppercase tracking-wider text-slate-900">
-                      Product Spotlight
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
-                    {cmsProducts.length || '30+'} Systems Ready
-                  </span>
-                </div>
-                
-                {/* Product Showcase Image */}
-                <div 
-                  onClick={() => {
-                    if (heroSpotlightProduct) onViewProductDetails(heroSpotlightProduct);
-                    else onSelectTab('products');
-                  }}
-                  className="relative rounded-2xl overflow-hidden shadow-inner h-52 bg-slate-100 cursor-pointer group"
-                >
-                  <img 
-                    src={heroSpotlightProduct?.image ? resolveImageUrl(heroSpotlightProduct.image) : introShowcaseImage} 
-                    alt={heroSpotlightProduct?.name || "Megalux Engineered Systems"}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                  
-                  {/* Category Pill on Image */}
-                  <div className="absolute top-3 left-3 bg-[#FFE500] text-black font-extrabold text-[10px] px-2.5 py-1 rounded-md shadow-sm font-mono uppercase tracking-wider">
-                    {heroSpotlightProduct?.categoryName || "Engineered Solution"}
-                  </div>
+            {/* Main Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-display leading-[1.12]">
+              Outdoor Furniture, Security Systems & Lighting for <span className="text-[#FFE500]">Modern Spaces</span>
+            </h1>
 
-                  {/* Product Title on Image Bottom */}
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <h4 className="text-sm font-bold truncate group-hover:text-[#FFE500] transition-colors">
-                      {heroSpotlightProduct?.name || "Architectural Luminaire & Barrier Systems"}
-                    </h4>
-                    <p className="text-[11px] text-slate-300 truncate">
-                      {heroSpotlightProduct?.shortDesc || "Consultant-Grade & SIRA / ASTM Certified"}
-                    </p>
-                  </div>
-                </div>
+            {/* Simple Supporting Description */}
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal max-w-2xl">
+              Consultant-grade solutions across outdoor street furniture, crash-certified security perimeter defense, and architectural lighting systems across Dubai, UAE, and the GCC.
+            </p>
 
-                {/* Product Specs & MAS Status */}
-                <div className="space-y-1.5 pt-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600 font-medium">Compliance & Specs:</span>
-                    <span className="font-bold text-slate-900 font-mono text-[11px]">ASTM / ISO / MAS Ready</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-600">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="truncate">Full 3D CAD, DIALux Photometrics & BoQ Submittals</span>
-                  </div>
-                </div>
+            {/* Left-Aligned Primary CTA Buttons */}
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3.5 w-full sm:w-auto">
+              <button
+                id="hero-explore-products-btn"
+                onClick={() => onSelectTab('products')}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#FFE500] hover:bg-[#F5DC00] text-slate-950 font-extrabold text-sm tracking-tight transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 cursor-pointer text-center"
+              >
+                <span>Explore All Products</span>
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </button>
 
-                {/* Prominent "View All Products" CTA Button */}
-                <button
-                  id="hero-card-view-all-products-btn"
-                  onClick={() => onSelectTab('products')}
-                  className="w-full py-3 px-4 rounded-xl bg-slate-950 hover:bg-[#FFE500] text-white hover:text-black font-extrabold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md group border border-slate-800 active:scale-98"
-                >
-                  <span>View All Products</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </div>
+              <button
+                id="hero-discuss-project-btn"
+                onClick={() => onRequestConsultation()}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm backdrop-blur-md border border-white/20 transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
+              >
+                <span>Request Consultation</span>
+                <ChevronRight className="w-4 h-4 text-[#FFE500]" />
+              </button>
+            </div>
+
+            {/* Subtle Certifications Row */}
+            <div className="pt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300">
+              <span className="px-3 py-1 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-[#FFE500]" /> Dubai DET Licenced (788165)
+              </span>
+              <span className="px-3 py-1 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> ASTM M50 & PAS 68 Crash Certified
+              </span>
+              <span className="px-3 py-1 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" /> ISO 9001 / 14001 / 45001
+              </span>
             </div>
 
           </div>
@@ -775,7 +697,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         )}
       </section>
 
-      {/* CLIENT TESTIMONIALS & CONSULTANT ENDORSEMENTS SLIDER */}
+      {/* 7. MEET OUR TEAM SECTION */}
+      <TeamSection 
+        teamMembers={teamMembers}
+        loading={loading}
+        onViewAllTeam={() => onSelectTab('team')}
+      />
+
+      {/* 8. CLIENT TESTIMONIALS & CONSULTANT ENDORSEMENTS SLIDER */}
       <TestimonialsSlider testimonials={testimonials} />
     </div>
   );

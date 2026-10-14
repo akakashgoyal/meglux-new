@@ -8,9 +8,11 @@ import {
   CmsClient, 
   CmsTestimonial, 
   CmsCareer,
+  CmsTeamMember,
   Product,
   Project,
-  GalleryItem
+  GalleryItem,
+  TeamMember
 } from '../types';
 import { 
   fetchCmsSettings, 
@@ -27,9 +29,11 @@ import {
   fetchCmsCareers, 
   fetchCmsCareerBySlug,
   fetchCmsTestimonials,
+  fetchCmsTeamMembers,
   mapCmsProductToProduct,
   mapCmsProjectToProject,
   mapCmsGalleryToItem,
+  mapCmsTeamMember,
   resolveImageUrl
 } from '../services/cmsApi';
 import { DEFAULT_CMS_SETTINGS } from '../data/cmsFallbacks';
@@ -50,6 +54,8 @@ interface CmsContextType {
   careers: CmsCareer[];
   urgentCareers: CmsCareer[];
   featuredCareers: CmsCareer[];
+  teamMembers: TeamMember[];
+  rawTeamMembers: CmsTeamMember[];
   loading: boolean;
   error: string | null;
   isLiveConnected: boolean;
@@ -76,6 +82,8 @@ export const CmsProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [clients, setClients] = useState<CmsClient[]>([]);
   const [testimonials, setTestimonials] = useState<CmsTestimonial[]>([]);
   const [careers, setCareers] = useState<CmsCareer[]>([]);
+  const [rawTeamMembers, setRawTeamMembers] = useState<CmsTeamMember[]>([]);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -94,7 +102,8 @@ export const CmsProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         cmsGal,
         cmsClients,
         cmsCareers,
-        cmsTests
+        cmsTests,
+        cmsTeam
       ] = await Promise.all([
         fetchCmsSettings(),
         fetchCmsCategories(),
@@ -103,7 +112,8 @@ export const CmsProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         fetchCmsGallery(),
         fetchCmsClients(),
         fetchCmsCareers(),
-        fetchCmsTestimonials()
+        fetchCmsTestimonials(),
+        fetchCmsTeamMembers()
       ]);
 
       let liveResponsesCount = 0;
@@ -211,6 +221,18 @@ export const CmsProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         setTestimonials([]);
       }
 
+      // 9. Team Members (Only live dynamic CMS team members, no static mockups)
+      if (cmsTeam && Array.isArray(cmsTeam)) {
+        setRawTeamMembers(cmsTeam);
+        liveResponsesCount++;
+        const activeMembers = cmsTeam.filter(m => m.name && (m.is_active !== false));
+        const mappedMembers = activeMembers.map(mapCmsTeamMember);
+        setTeamMembers(mappedMembers);
+      } else {
+        setRawTeamMembers([]);
+        setTeamMembers([]);
+      }
+
       setIsLiveConnected(liveResponsesCount > 0);
     } catch (err: any) {
       console.warn('Error loading CMS data:', err);
@@ -272,6 +294,8 @@ export const CmsProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         careers,
         urgentCareers,
         featuredCareers,
+        teamMembers,
+        rawTeamMembers,
         loading,
         error,
         isLiveConnected,

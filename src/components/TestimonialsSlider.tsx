@@ -137,7 +137,7 @@ export const TestimonialsSlider: React.FC<TestimonialsSliderProps> = ({
   return (
     <section 
       id="testimonials-slider-section"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-16 sm:my-20"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

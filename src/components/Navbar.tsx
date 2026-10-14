@@ -284,6 +284,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               Careers
             </button>
 
+            {/* Team */}
+            <button
+              id="nav-link-team"
+              onClick={() => handleNavClick('team')}
+              className={`px-2.5 py-1.5 xl:px-3 xl:py-2 text-xs xl:text-sm font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                currentTab === 'team'
+                  ? 'text-black bg-[#FFE500] shadow-xs'
+                  : 'text-slate-700 hover:text-black hover:bg-slate-100'
+              }`}
+            >
+              Team
+            </button>
+
             {/* Corporate Dropdown */}
             <div 
               ref={corporateRef}
@@ -508,6 +521,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 Careers
+              </button>
+
+              {/* Team */}
+              <button
+                id="mobile-nav-link-team"
+                onClick={() => handleNavClick('team')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-bold transition-colors ${
+                  currentTab === 'team' 
+                    ? 'text-black bg-[#FFE500] shadow-xs' 
+                    : 'text-slate-800 hover:bg-slate-50'
+                }`}
+              >
+                Team
               </button>
 
               {/* Corporate Governance Collapsible Dropdown */}

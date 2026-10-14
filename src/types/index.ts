@@ -321,3 +321,23 @@ export interface CmsCareer {
   sort_order?: number;
 }
 
+export interface CmsTeamMember {
+  id: number;
+  name: string;
+  designation: string;
+  department?: string | null;
+  image?: string | null;
+  short_about?: string | null;
+  is_active?: boolean;
+}
+
+export interface TeamMember {
+  id: number;
+  name: string;
+  designation: string;
+  department?: string;
+  image: string;
+  short_about?: string;
+}
+
+

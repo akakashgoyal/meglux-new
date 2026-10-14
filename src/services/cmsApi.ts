@@ -7,10 +7,12 @@ import {
   CmsClient, 
   CmsTestimonial, 
   CmsCareer,
+  CmsTeamMember,
   Product,
   Project,
   JobOpening,
-  GalleryItem
+  GalleryItem,
+  TeamMember
 } from '../types';
 
 export const CMS_BASE_URL = 'https://meglux.springstrdg.com/api';
@@ -42,6 +44,7 @@ export function resolveImageUrl(path: string | null | undefined): string {
     cleanPath.startsWith('gallery/') ||
     cleanPath.startsWith('clients/') ||
     cleanPath.startsWith('testimonials/') ||
+    cleanPath.startsWith('team-members/') ||
     cleanPath.startsWith('settings/')
   ) {
     return `${CMS_HOST}/storage/${cleanPath}`;
@@ -386,6 +389,29 @@ export async function fetchCmsTestimonials(featuredOnly: boolean = false): Promi
     console.warn('CMS Testimonials fetch error:', err);
     return [];
   }
+}
+
+export async function fetchCmsTeamMembers(): Promise<CmsTeamMember[]> {
+  try {
+    const res = await fetch(`${CMS_BASE_URL}/team-members`);
+    if (!res.ok) return [];
+    const json = await res.json();
+    return json.success && Array.isArray(json.data) ? json.data : [];
+  } catch (err) {
+    console.warn('CMS Team Members fetch error:', err);
+    return [];
+  }
+}
+
+export function mapCmsTeamMember(m: CmsTeamMember): TeamMember {
+  return {
+    id: m.id,
+    name: (m.name || '').trim(),
+    designation: (m.designation || '').trim(),
+    department: (m.department || '').trim(),
+    image: resolveImageUrl(m.image),
+    short_about: (m.short_about || '').trim() || undefined,
+  };
 }
 
 // ==========================================

@@ -14,6 +14,7 @@ import { ObjectivesView } from './views/ObjectivesView';
 import { TradeLicenceView } from './views/TradeLicenceView';
 import { ContactView } from './views/ContactView';
 import { CareersView } from './views/CareersView';
+import { TeamView } from './views/TeamView';
 
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
@@ -109,6 +110,8 @@ export default function App() {
         nextTab = 'projects';
       } else if (pathname === 'careers' || pathname === 'jobs') {
         nextTab = 'careers';
+      } else if (pathname === 'team' || pathname === 'our-team' || pathname === 'about-team') {
+        nextTab = 'team';
       } else if (pathname === 'contact' || pathname === 'location') {
         nextTab = 'contact';
       } else if (pathname === 'trade-licence' || pathname === 'license' || pathname === 'licence') {
@@ -277,6 +280,13 @@ www.megaluxintl.com
         {currentTab === 'careers' && (
           <CareersView
             onRequestConsultation={() => handleOpenConsultation()}
+          />
+        )}
+
+        {currentTab === 'team' && (
+          <TeamView
+            onSelectTab={handleSelectTab}
+            onRequestConsultation={handleOpenConsultation}
           />
         )}
 
