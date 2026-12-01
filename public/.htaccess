@@ -1,0 +1,33 @@
+# Mega Lux International - Hostinger Apache / LiteSpeed SPA Configuration
+
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow SSL certificate verification (.well-known)
+  RewriteRule ^\.well-known/ - [L]
+
+  # Block direct web access to hidden sensitive files (.env, .git, etc.)
+  RewriteRule ^\. - [F,L]
+
+  # Serve existing static files directly (JS, CSS, images, SVG, fonts)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Serve existing directories via DirectoryIndex
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for all client-side routes (/team, /products, /projects, etc.)
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType image/svg+xml .svg
+  AddType application/json .json
+</IfModule>
